@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Clínica Cardio Vita - Especialistas em Cardiologia, Hematologia e Clínica Geral. Atendimento humanizado com tecnologia de ponta.">
+<title>Cardio Vita | Clínica Médica Especializada</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0a2342;--blue:#1565c0;--sky:#42a5f5;--teal:#00897b;
+    --mint:#e8f5e9;--white:#ffffff;--off-white:#f8faff;--light-blue:#e3f2fd;
+    --text:#1a2e4a;--muted:#607d9b;--border:#dce8f5;
+    --shadow:0 4px 24px rgba(21,101,192,.10);--shadow-lg:0 16px 48px rgba(10,35,66,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow .3s;}
+  header.scrolled{box-shadow:var(--shadow);}
+  nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:72px;}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;}
+  .logo-text strong{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);display:block;}
+  .logo-text span{font-size:11px;color:var(--teal);font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+  .nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+  .nav-links a{text-decoration:none;color:var(--text);font-size:14px;font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:var(--blue);}
+  .nav-cta{background:linear-gradient(135deg,var(--blue),var(--teal));color:white!important;padding:10px 22px;border-radius:50px;font-weight:600!important;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+  .hamburger span{width:24px;height:2px;background:var(--navy);border-radius:2px;}
+  @media(max-width:768px){
+    .hamburger{display:flex;}
+    .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:white;flex-direction:column;padding:24px;border-bottom:1px solid var(--border);gap:20px;align-items:flex-start;}
+    .nav-links.open{display:flex;}
+  }
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(135deg,#0a2342 0%,#1565c0 60%,#00897b 100%);display:flex;align-items:center;padding:100px 24px 60px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+  .hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:6px 16px;margin-bottom:24px;color:rgba(255,255,255,.9);font-size:13px;font-weight:500;}
+  .hero-badge::before{content:'●';color:#69f0ae;font-size:10px;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);color:white;line-height:1.15;margin-bottom:20px;}
+  .hero h1 span{color:#69f0ae;}
+  .hero p{color:rgba(255,255,255,.8);font-size:17px;line-height:1.7;margin-bottom:36px;max-width:480px;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
+  .btn-primary{background:white;color:var(--blue);padding:14px 28px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(0,0,0,.2);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.25);}
+  .btn-secondary{border:2px solid rgba(255,255,255,.5);color:white;padding:13px 28px;border-radius:50px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s;}
+  .btn-secondary:hover{background:rgba(255,255,255,.1);}
+  .hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:white;line-height:1;}
+  .stat-num span{color:#69f0ae;}
+  .stat-label{font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;}
+
+  /* Hero visual card */
+  .hero-visual{position:relative;display:flex;justify-content:center;}
+  .hero-card{background:white;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);width:100%;max-width:460px;animation:float 6s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .hero-card-img-wrap{width:100%;height:260px;overflow:hidden;display:block;}
+  .hero-card-body{padding:20px 24px;}
+  .hero-card-tag{background:var(--mint);color:var(--teal);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:10px;}
+  .hero-card-body h3{font-size:18px;color:var(--navy);font-weight:600;margin-bottom:6px;}
+  .hero-card-body p{font-size:14px;color:var(--muted);line-height:1.5;}
+  .hero-floating-badge{position:absolute;bottom:-16px;left:-16px;background:white;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;z-index:2;}
+  .hfb-text strong{display:block;font-size:15px;color:var(--navy);font-weight:700;}
+  .hfb-text span{font-size:12px;color:var(--muted);}
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;}.hero-visual{display:none;}}
+
+  /* TRUST BAR */
+  .trust-bar{background:var(--off-white);border-bottom:1px solid var(--border);padding:20px 24px;}
+  .trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;}
+  .trust-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-weight:500;}
+
+  /* SECTIONS */
+  section{padding:90px 24px;}
+  .section-inner{max-width:1200px;margin:0 auto;}
+  .section-label{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;}
+  .section-label::before{content:'';width:24px;height:2px;background:var(--teal);border-radius:1px;}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,2.8rem);color:var(--navy);line-height:1.2;margin-bottom:16px;}
+  .section-sub{font-size:17px;color:var(--muted);line-height:1.7;max-width:560px;}
+  .section-head{margin-bottom:56px;}
+  .text-center{text-align:center;}
+  .text-center .section-sub{margin:0 auto;}
+  .text-center .section-label{justify-content:center;}
+
+  /* SOBRE */
+  #sobre{background:var(--off-white);}
+  .sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .sobre-image-wrap{position:relative;}
+  .sobre-svg-main{width:100%;border-radius:24px;box-shadow:var(--shadow-lg);display:block;}
+  .sobre-thumb{position:absolute;bottom:-20px;right:-20px;width:160px;border-radius:16px;border:4px solid white;box-shadow:var(--shadow);}
+  .sobre-badge{position:absolute;top:24px;left:-16px;background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);text-align:center;}
+  .sobre-badge strong{font-size:2rem;font-family:'Playfair Display',serif;display:block;line-height:1;}
+  .sobre-badge span{font-size:12px;opacity:.9;}
+  .sobre-features{display:flex;flex-direction:column;gap:18px;margin-bottom:36px;}
+  .sobre-feature{display:flex;align-items:flex-start;gap:14px;padding:16px;background:white;border-radius:12px;border:1px solid var(--border);}
+  .sf-icon{width:40px;height:40px;border-radius:10px;background:var(--light-blue);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .sf-text strong{display:block;font-size:14px;color:var(--navy);margin-bottom:2px;}
+  .sf-text span{font-size:13px;color:var(--muted);}
+  @media(max-width:860px){.sobre-grid{grid-template-columns:1fr;}.sobre-image-wrap{max-width:500px;margin:0 auto;}}
+
+  /* ESPECIALIDADES */
+  .esp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .esp-card{border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,box-shadow .3s;}
+  .esp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+  .esp-card-img{width:100%;display:block;}
+  .esp-card-body{padding:24px;}
+  .esp-icon{width:48px;height:48px;border-radius:12px;background:var(--light-blue);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+  .esp-card-body h3{font-size:19px;color:var(--navy);font-weight:700;margin-bottom:8px;}
+  .esp-card-body p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:16px;}
+  .esp-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .esp-tag{background:var(--light-blue);color:var(--blue);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;}
+  @media(max-width:900px){.esp-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.esp-grid{grid-template-columns:1fr;}}
+
+  /* EQUIPE */
+  #equipe{background:var(--off-white);}
+  .equipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .medico-card{background:white;border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:box-shadow .3s;text-align:center;}
+  .medico-card:hover{box-shadow:var(--shadow-lg);}
+  .medico-svg{width:100%;display:block;}
+  .medico-body{padding:20px;}
+  .medico-body h3{font-size:17px;color:var(--navy);font-weight:700;margin-bottom:4px;}
+  .medico-body .crm{font-size:12px;color:var(--teal);font-weight:600;margin-bottom:8px;}
+  .medico-body p{font-size:13px;color:var(--muted);line-height:1.5;}
+  @media(max-width:860px){.equipe-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.equipe-grid{grid-template-columns:1fr;}}
+
+  /* DEPOIMENTOS */
+  .dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .dep-card{background:var(--off-white);border-radius:18px;padding:28px;border:1px solid var(--border);transition:box-shadow .3s;}
+  .dep-card:hover{box-shadow:var(--shadow);}
+  .dep-stars{color:#fbc02d;font-size:16px;margin-bottom:14px;}
+  .dep-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:18px;font-style:italic;}
+  .dep-author{display:flex;align-items:center;gap:12px;}
+  .dep-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px;flex-shrink:0;}
+  .dep-author-info strong{display:block;font-size:14px;color:var(--navy);}
+  .dep-author-info span{font-size:12px;color:var(--muted);}
+  @media(max-width:860px){.dep-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.dep-grid{grid-template-columns:1fr;}}
+
+  /* BLOG */
+  #blog{background:var(--off-white);}
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .blog-card{background:white;border-radius:18px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,box-shadow .3s;cursor:pointer;}
+  .blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+  .blog-img-svg{width:100%;display:block;}
+  .blog-body{padding:22px;}
+  .blog-cat{background:var(--mint);color:var(--teal);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;}
+  .blog-body h3{font-size:16px;color:var(--navy);font-weight:700;margin-bottom:8px;line-height:1.4;}
+  .blog-body p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+  .blog-footer{display:flex;justify-content:space-between;align-items:center;}
+  .blog-date{font-size:12px;color:var(--muted);}
+  .blog-link{font-size:13px;font-weight:600;color:var(--blue);text-decoration:none;}
+  @media(max-width:860px){.blog-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.blog-grid{grid-template-columns:1fr;}}
+
+  /* AGENDAMENTO */
+  .agendar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  .contact-items{display:flex;flex-direction:column;gap:16px;margin-top:28px;}
+  .contact-item{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--off-white);border-radius:12px;border:1px solid var(--border);}
+  .ci-icon{width:40px;height:40px;border-radius:10px;background:var(--light-blue);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .ci-text strong{display:block;font-size:14px;color:var(--navy);margin-bottom:2px;}
+  .ci-text span{font-size:13px;color:var(--muted);}
+  .agendar-form{background:white;border-radius:24px;border:1px solid var(--border);padding:36px;box-shadow:var(--shadow);}
+  .agendar-form h3{font-size:20px;color:var(--navy);font-weight:700;margin-bottom:24px;}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--off-white);transition:border-color .2s,box-shadow .2s;outline:none;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,101,192,.1);background:white;}
+  .form-group textarea{resize:vertical;min-height:100px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .btn-form{width:100%;background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border:none;padding:14px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .2s,transform .2s;}
+  .btn-form:hover{opacity:.9;transform:translateY(-1px);}
+  .btn-whatsapp-form{width:100%;background:#25d366;color:white;border:none;padding:14px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:12px;transition:opacity .2s;}
+  .btn-whatsapp-form:hover{opacity:.9;}
+  @media(max-width:860px){.agendar-wrap{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}}
+
+  /* MAPA */
+  #mapa{background:var(--off-white);padding:0;}
+  .mapa-wrap{max-width:1200px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start;}
+  .mapa-info h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);margin-bottom:12px;}
+  .mapa-info p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px;}
+  .horarios{background:white;border-radius:14px;padding:20px;border:1px solid var(--border);}
+  .horarios h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;}
+  .horario-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+  .horario-item:last-child{border-bottom:none;}
+  .horario-item .dia{color:var(--text);font-weight:500;}
+  .horario-item .hora{color:var(--teal);font-weight:600;}
+  .mapa-embed{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
+  @media(max-width:860px){.mapa-wrap{grid-template-columns:1fr;}}
+
+  /* CTA BANNER */
+  .cta-banner{background:linear-gradient(135deg,var(--navy),var(--blue));padding:80px 24px;text-align:center;}
+  .cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);color:white;margin-bottom:14px;}
+  .cta-banner p{color:rgba(255,255,255,.8);font-size:17px;margin-bottom:32px;}
+  .cta-banner .btn-primary{background:#69f0ae;color:var(--navy);}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:rgba(255,255,255,.7);padding:60px 24px 32px;}
+  .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+  .footer-brand p{font-size:14px;line-height:1.7;margin-top:12px;max-width:260px;}
+  .footer-col h4{color:white;font-size:15px;font-weight:700;margin-bottom:16px;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .footer-col ul li a{color:rgba(255,255,255,.65);text-decoration:none;font-size:14px;transition:color .2s;}
+  .footer-col ul li a:hover{color:#69f0ae;}
+  .footer-bottom{max-width:1200px;margin:0 auto;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;font-size:13px;flex-wrap:wrap;gap:8px;}
+  .footer-bottom a{color:rgba(255,255,255,.5);text-decoration:none;}
+  @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.footer-inner{grid-template-columns:1fr;}}
+
+  /* WHATSAPP */
+  .whatsapp-float{position:fixed;bottom:28px;right:28px;z-index:998;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.45);text-decoration:none;transition:transform .2s;animation:pulse-wa 2s infinite;}
+  .whatsapp-float:hover{transform:scale(1.1);animation:none;}
+  .whatsapp-float svg{width:28px;height:28px;fill:white;}
+  @keyframes pulse-wa{0%,100%{box-shadow:0 8px 24px rgba(37,211,102,.45)}50%{box-shadow:0 8px 36px rgba(37,211,102,.75),0 0 0 8px rgba(37,211,102,.15)}}
+
+  /* FADE UP */
+  .fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+  .fade-up.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav>
+    <a href="#inicio" class="logo">
+      <div class="logo-icon">♥</div>
+      <div class="logo-text">
+        <strong>Cardio Vita</strong>
+        <span>Clínica Médica</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre">Sobre Nós</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#agendamento">Contato</a></li>
+      <li><a href="#agendamento" class="nav-cta">Agendar Consulta</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Atendimento humanizado desde 2010</div>
+      <h1>Cuidamos da sua <span>saúde</span> com excelência</h1>
+      <p>Especialistas em Cardiologia, Hematologia e Clínica Geral. Tecnologia de ponta e atendimento personalizado para você e sua família.</p>
+      <div class="hero-actions">
+        <a href="#agendamento" class="btn-primary">📅 Agendar Consulta</a>
+        <a href="#especialidades" class="btn-secondary">Nossas Especialidades →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">15<span>+</span></div><div class="stat-label">Anos de experiência</div></div>
+        <div class="stat"><div class="stat-num">12<span>k</span></div><div class="stat-label">Pacientes atendidos</div></div>
+        <div class="stat"><div class="stat-num">4.9<span>★</span></div><div class="stat-label">Avaliação Google</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-img-wrap">
+          <!-- SVG: Doctor with patient scene -->
+          <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e3f2fd"/>
+                <stop offset="100%" style="stop-color:#e8f5e9"/>
+              </linearGradient>
+              <linearGradient id="coat" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffffff"/>
+                <stop offset="100%" style="stop-color:#e8eaf6"/>
+              </linearGradient>
+              <linearGradient id="wall" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#bbdefb"/>
+                <stop offset="100%" style="stop-color:#c8e6c9"/>
+              </linearGradient>
+            </defs>
+            <!-- background -->
+            <rect width="460" height="260" fill="url(#wall)"/>
+            <!-- floor -->
+            <rect y="200" width="460" height="60" fill="#e3f0ff" opacity="0.5"/>
+            <!-- desk -->
+            <rect x="260" y="170" width="160" height="12" rx="4" fill="#90caf9"/>
+            <rect x="275" y="182" width="12" height="30" rx="2" fill="#64b5f6"/>
+            <rect x="393" y="182" width="12" height="30" rx="2" fill="#64b5f6"/>
+            <!-- monitor on desk -->
+            <rect x="300" y="130" width="80" height="50" rx="6" fill="#1565c0" opacity="0.9"/>
+            <rect x="304" y="134" width="72" height="40" rx="4" fill="#42a5f5" opacity="0.3"/>
+            <!-- ecg line on screen -->
+            <polyline points="308,155 316,155 320,142 325,168 330,148 334,155 342,155 346,145 350,160 355,155 366,155" fill="none" stroke="#69f0ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="328" y="176" width="24" height="20" rx="2" fill="#90caf9"/>
+            <!-- doctor body -->
+            <ellipse cx="160" cy="220" rx="36" ry="14" fill="#bbdefb" opacity="0.5"/>
+            <!-- lab coat -->
+            <rect x="130" y="120" width="60" height="90" rx="16" fill="url(#coat)"/>
+            <!-- coat details -->
+            <rect x="149" y="130" width="22" height="2" rx="1" fill="#1565c0" opacity="0.3"/>
+            <rect x="149" y="136" width="16" height="2" rx="1" fill="#1565c0" opacity="0.2"/>
+            <!-- pocket + cross -->
+            <rect x="133" y="148" width="18" height="14" rx="3" fill="#e3f2fd"/>
+            <rect x="140" y="151" width="4" height="8" rx="1" fill="#f44336"/>
+            <rect x="137" y="154" width="10" height="2" rx="1" fill="#f44336"/>
+            <!-- stethoscope -->
+            <path d="M145 125 Q135 140 130 160 Q128 170 135 172 Q142 174 144 166 Q146 158 152 152" fill="none" stroke="#424242" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="152" cy="152" r="7" fill="#424242"/>
+            <circle cx="152" cy="152" r="4" fill="#757575"/>
+            <!-- doctor head -->
+            <ellipse cx="160" cy="100" rx="26" ry="28" fill="#FFCCBC"/>
+            <!-- hair -->
+            <ellipse cx="160" cy="78" rx="26" ry="14" fill="#5d4037"/>
+            <rect x="134" y="78" width="52" height="12" rx="6" fill="#5d4037"/>
+            <!-- face features -->
+            <ellipse cx="152" cy="96" rx="4" ry="5" fill="white"/>
+            <ellipse cx="168" cy="96" rx="4" ry="5" fill="white"/>
+            <circle cx="152" cy="97" r="2.5" fill="#1565c0"/>
+            <circle cx="168" cy="97" r="2.5" fill="#1565c0"/>
+            <path d="M153 110 Q160 116 167 110" fill="none" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+            <!-- glasses -->
+            <rect x="146" y="93" width="12" height="8" rx="4" fill="none" stroke="#424242" stroke-width="1.5"/>
+            <rect x="162" y="93" width="12" height="8" rx="4" fill="none" stroke="#424242" stroke-width="1.5"/>
+            <line x1="158" y1="97" x2="162" y2="97" stroke="#424242" stroke-width="1.5"/>
+            <!-- clipboard -->
+            <rect x="172" y="135" width="34" height="44" rx="4" fill="white" stroke="#90caf9" stroke-width="1.5"/>
+            <rect x="176" y="128" width="26" height="8" rx="3" fill="#64b5f6"/>
+            <rect x="175" y="144" width="26" height="2" rx="1" fill="#bbdefb"/>
+            <rect x="175" y="150" width="22" height="2" rx="1" fill="#bbdefb"/>
+            <rect x="175" y="156" width="24" height="2" rx="1" fill="#bbdefb"/>
+            <rect x="175" y="162" width="18" height="2" rx="1" fill="#bbdefb"/>
+            <!-- heart icon deco -->
+            <path d="M70 50 Q80 30 90 50 Q100 30 110 50 Q100 75 90 85 Q80 75 70 50Z" fill="#ef5350" opacity="0.15"/>
+            <path d="M75 52 Q83 35 90 52 Q97 35 105 52 Q97 72 90 80 Q83 72 75 52Z" fill="#ef5350" opacity="0.25"/>
+            <!-- decorative dots -->
+            <circle cx="40" cy="40" r="5" fill="#69f0ae" opacity="0.5"/>
+            <circle cx="400" cy="30" r="8" fill="#42a5f5" opacity="0.3"/>
+            <circle cx="430" cy="220" r="6" fill="#69f0ae" opacity="0.4"/>
+            <!-- patient silhouette (seated) -->
+            <ellipse cx="300" cy="220" rx="28" ry="10" fill="#c8e6c9" opacity="0.5"/>
+            <rect x="274" y="148" width="52" height="75" rx="16" fill="#a5d6a7"/>
+            <ellipse cx="300" cy="138" rx="22" ry="22" fill="#FFCCBC"/>
+            <ellipse cx="300" cy="120" rx="22" ry="12" fill="#795548"/>
+            <ellipse cx="292" cy="135" rx="3.5" ry="4.5" fill="white"/>
+            <ellipse cx="308" cy="135" rx="3.5" ry="4.5" fill="white"/>
+            <circle cx="292" cy="136" r="2" fill="#4e342e"/>
+            <circle cx="308" cy="136" r="2" fill="#4e342e"/>
+            <path d="M294 147 Q300 152 306 147" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hero-card-body">
+          <span class="hero-card-tag">✓ Atendimento Imediato</span>
+          <h3>Consultas e Exames na mesma clínica</h3>
+          <p>Toda a comodidade que você precisa em um único lugar.</p>
+        </div>
+      </div>
+      <div class="hero-floating-badge">
+        <span style="font-size:28px">🏆</span>
+        <div class="hfb-text">
+          <strong>CRM Certificado</strong>
+          <span>Todos os especialistas registrados</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">🏥 Equipe Multidisciplinar</div>
+    <div class="trust-item">🔬 Laboratório Próprio</div>
+    <div class="trust-item">📱 Resultado Online</div>
+    <div class="trust-item">💳 Todos os Convênios</div>
+    <div class="trust-item">🕐 Seg–Sáb · 7h–19h</div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-inner">
+    <div class="sobre-grid fade-up">
+      <div class="sobre-image-wrap">
+        <!-- SVG: Modern clinic interior -->
+        <svg class="sobre-svg-main" viewBox="0 0 480 380" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="roomBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#e3f2fd"/>
+              <stop offset="100%" style="stop-color:#f1f8ff"/>
+            </linearGradient>
+            <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#bbdefb"/>
+              <stop offset="100%" style="stop-color:#e3f2fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="380" fill="url(#roomBg)" rx="24"/>
+          <!-- wall -->
+          <rect width="480" height="260" fill="url(#wallGrad)" rx="24"/>
+          <!-- floor -->
+          <rect y="260" width="480" height="120" fill="#e8eaf6" rx="0"/>
+          <!-- floor lines -->
+          <line x1="0" y1="260" x2="480" y2="260" stroke="#c5cae9" stroke-width="1.5"/>
+          <line x1="160" y1="260" x2="160" y2="380" stroke="#c5cae9" stroke-width="1" opacity="0.5"/>
+          <line x1="320" y1="260" x2="320" y2="380" stroke="#c5cae9" stroke-width="1" opacity="0.5"/>
+          <!-- window -->
+          <rect x="160" y="30" width="160" height="110" rx="8" fill="#e3f2fd" stroke="#90caf9" stroke-width="2"/>
+          <rect x="164" y="34" width="152" height="102" rx="6" fill="white" opacity="0.6"/>
+          <line x1="240" y1="34" x2="240" y2="136" stroke="#90caf9" stroke-width="2"/>
+          <line x1="164" y1="85" x2="316" y2="85" stroke="#90caf9" stroke-width="2"/>
+          <!-- sun through window -->
+          <circle cx="280" cy="65" r="20" fill="#fff9c4" opacity="0.6"/>
+          <!-- examination bed -->
+          <rect x="50" y="220" width="180" height="45" rx="8" fill="#90caf9"/>
+          <rect x="50" y="215" width="180" height="12" rx="6" fill="#64b5f6"/>
+          <rect x="55" y="265" width="12" height="30" rx="3" fill="#42a5f5"/>
+          <rect x="210" y="265" width="12" height="30" rx="3" fill="#42a5f5"/>
+          <!-- pillow -->
+          <rect x="55" y="217" width="50" height="10" rx="5" fill="white" opacity="0.7"/>
+          <!-- IV stand -->
+          <rect x="248" y="140" width="4" height="130" rx="2" fill="#9e9e9e"/>
+          <rect x="238" y="140" width="24" height="4" rx="2" fill="#9e9e9e"/>
+          <ellipse cx="250" cy="155" rx="16" ry="22" fill="#e3f2fd" stroke="#90caf9" stroke-width="1.5"/>
+          <ellipse cx="250" cy="155" rx="12" ry="18" fill="#bbdefb" opacity="0.7"/>
+          <!-- desk -->
+          <rect x="310" y="200" width="150" height="65" rx="8" fill="#5c6bc0"/>
+          <rect x="310" y="195" width="150" height="12" rx="6" fill="#3f51b5"/>
+          <rect x="318" y="265" width="14" height="30" rx="3" fill="#3f51b5"/>
+          <rect x="432" y="265" width="14" height="30" rx="3" fill="#3f51b5"/>
+          <!-- computer on desk -->
+          <rect x="335" y="155" width="90" height="55" rx="6" fill="#1a237e"/>
+          <rect x="339" y="159" width="82" height="44" rx="4" fill="#283593" opacity="0.8"/>
+          <!-- screen content -->
+          <rect x="343" y="163" width="74" height="8" rx="2" fill="#42a5f5" opacity="0.4"/>
+          <rect x="343" y="174" width="50" height="4" rx="1" fill="#69f0ae" opacity="0.5"/>
+          <rect x="343" y="181" width="62" height="4" rx="1" fill="#42a5f5" opacity="0.3"/>
+          <rect x="343" y="188" width="40" height="4" rx="1" fill="#69f0ae" opacity="0.4"/>
+          <rect x="375" y="207" width="20" height="6" rx="2" fill="#3f51b5"/>
+          <!-- plant -->
+          <rect x="430" y="240" width="16" height="25" rx="4" fill="#8d6e63"/>
+          <ellipse cx="438" cy="230" rx="24" ry="20" fill="#388e3c"/>
+          <ellipse cx="422" cy="238" rx="16" ry="12" fill="#43a047"/>
+          <ellipse cx="454" cy="238" rx="16" ry="12" fill="#43a047"/>
+          <ellipse cx="438" cy="218" rx="14" ry="12" fill="#66bb6a"/>
+          <!-- wall art - cross -->
+          <rect x="40" y="60" width="40" height="40" rx="6" fill="white" opacity="0.7"/>
+          <rect x="55" y="65" width="10" height="30" rx="2" fill="#1565c0"/>
+          <rect x="47" y="73" width="26" height="10" rx="2" fill="#1565c0"/>
+          <!-- small cross detail -->
+          <rect x="400" y="50" width="36" height="36" rx="6" fill="white" opacity="0.6"/>
+          <rect x="412" y="54" width="12" height="28" rx="2" fill="#ef5350"/>
+          <rect x="405" y="62" width="26" height="10" rx="2" fill="#ef5350"/>
+        </svg>
+        <!-- thumb mini svg -->
+        <svg class="sobre-thumb" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="120" fill="#e3f2fd" rx="12"/>
+          <rect x="20" y="60" width="120" height="50" rx="6" fill="#90caf9"/>
+          <rect x="20" y="50" width="120" height="14" rx="4" fill="#64b5f6"/>
+          <rect x="30" y="110" width="12" height="20" rx="2" fill="#42a5f5"/>
+          <rect x="118" y="110" width="12" height="20" rx="2" fill="#42a5f5"/>
+          <!-- microscope -->
+          <rect x="60" y="20" width="8" height="40" rx="3" fill="#5c6bc0"/>
+          <ellipse cx="64" cy="20" rx="12" ry="8" fill="#3f51b5"/>
+          <ellipse cx="64" cy="58" rx="16" ry="5" fill="#3f51b5"/>
+          <rect x="52" y="30" width="24" height="6" rx="3" fill="#7986cb"/>
+          <circle cx="90" cy="35" r="12" fill="#e8f5e9" stroke="#66bb6a" stroke-width="2"/>
+          <circle cx="90" cy="35" r="6" fill="#a5d6a7"/>
+          <circle cx="90" cy="35" r="3" fill="#388e3c"/>
+        </svg>
+        <div class="sobre-badge">
+          <strong>+15</strong>
+          <span>Anos no mercado</span>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Sobre Nós</div>
+        <h2 class="section-title">Uma clínica construída sobre confiança e cuidado</h2>
+        <p class="section-sub" style="margin-bottom:28px">A Cardio Vita nasceu do sonho de oferecer atendimento médico de alta qualidade com preços acessíveis. Combinamos tecnologia moderna com o calor humano que cada paciente merece.</p>
+        <div class="sobre-features">
+          <div class="sobre-feature"><div class="sf-icon">🏅</div><div class="sf-text"><strong>Profissionais Certificados</strong><span>Médicos com formação nas melhores instituições do Brasil</span></div></div>
+          <div class="sobre-feature"><div class="sf-icon">🔬</div><div class="sf-text"><strong>Laboratório e Exames no Local</strong><span>Coleta de exames e laudos rápidos sem sair da clínica</span></div></div>
+          <div class="sobre-feature"><div class="sf-icon">💙</div><div class="sf-text"><strong>Atendimento Humanizado</strong><span>Cada paciente é tratado com atenção individual e respeito</span></div></div>
+        </div>
+        <a href="#agendamento" class="btn-primary" style="background:linear-gradient(135deg,var(--blue),var(--teal));color:white;box-shadow:none;display:inline-flex;">Conhecer a Clínica →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="section-inner">
+    <div class="section-head text-center fade-up">
+      <div class="section-label">Especialidades</div>
+      <h2 class="section-title">O que oferecemos</h2>
+      <p class="section-sub">Atendimento completo para cuidar da sua saúde com profissionais especializados.</p>
+    </div>
+    <div class="esp-grid fade-up">
+      <!-- Cardiologia card -->
+      <div class="esp-card">
+        <svg class="esp-card-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cardioGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1565c0"/>
+              <stop offset="100%" style="stop-color:#0d47a1"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="200" fill="url(#cardioGrad)"/>
+          <!-- heartbeat line -->
+          <polyline points="0,100 60,100 80,100 95,50 110,150 125,80 140,120 160,100 400,100" fill="none" stroke="#ef5350" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          <!-- big heart -->
+          <path d="M200 160 Q120 110 120 60 Q120 20 160 20 Q180 20 200 40 Q220 20 240 20 Q280 20 280 60 Q280 110 200 160Z" fill="#ef5350" opacity="0.25"/>
+          <path d="M200 148 Q130 102 130 58 Q130 28 162 28 Q182 28 200 48 Q218 28 238 28 Q270 28 270 58 Q270 102 200 148Z" fill="#ef5350" opacity="0.4"/>
+          <!-- ECG monitor icon -->
+          <rect x="280" y="30" width="90" height="60" rx="8" fill="rgba(255,255,255,0.15)"/>
+          <polyline points="288,60 298,60 304,45 310,75 316,52 322,60 330,60 336,50 342,65 348,60 362,60" fill="none" stroke="#69f0ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- stethoscope simple -->
+          <path d="M30 30 Q20 60 20 90 Q20 110 35 115 Q50 120 52 100 Q54 80 65 70" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="65" cy="68" r="10" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <!-- decorative circles -->
+          <circle cx="350" cy="160" r="40" fill="rgba(255,255,255,0.05)"/>
+          <circle cx="50" cy="170" r="30" fill="rgba(255,255,255,0.05)"/>
+          <!-- pulse dots -->
+          <circle cx="95" cy="50" r="5" fill="#ef5350"/>
+          <circle cx="110" cy="150" r="5" fill="#ef5350"/>
+          <circle cx="125" cy="80" r="4" fill="#ef5350" opacity="0.7"/>
+        </svg>
+        <div class="esp-card-body">
+          <div class="esp-icon">❤️</div>
+          <h3>Cardiologia</h3>
+          <p>Prevenção, diagnóstico e tratamento de doenças cardiovasculares com exames completos e tecnologia de ponta.</p>
+          <div class="esp-tags">
+            <span class="esp-tag">ECG</span><span class="esp-tag">Ecocardiograma</span><span class="esp-tag">Holter</span><span class="esp-tag">MAPA</span>
+          </div>
+        </div>
+      </div>
+      <!-- Hematologia card -->
+      <div class="esp-card">
+        <svg class="esp-card-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hemaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#00897b"/>
+              <stop offset="100%" style="stop-color:#00695c"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="200" fill="url(#hemaGrad)"/>
+          <!-- blood cells floating -->
+          <ellipse cx="80" cy="80" rx="30" ry="20" fill="#ef5350" opacity="0.35"/>
+          <ellipse cx="80" cy="80" rx="22" ry="14" fill="#ef5350" opacity="0.5"/>
+          <ellipse cx="160" cy="130" rx="28" ry="18" fill="#ef5350" opacity="0.3"/>
+          <ellipse cx="160" cy="130" rx="20" ry="12" fill="#ef5350" opacity="0.45"/>
+          <ellipse cx="240" cy="70" rx="32" ry="21" fill="#ef5350" opacity="0.25"/>
+          <ellipse cx="240" cy="70" rx="24" ry="15" fill="#ef5350" opacity="0.4"/>
+          <ellipse cx="320" cy="120" rx="26" ry="17" fill="#ef5350" opacity="0.3"/>
+          <ellipse cx="320" cy="120" rx="18" ry="11" fill="#ef5350" opacity="0.5"/>
+          <!-- test tube -->
+          <rect x="340" y="20" width="20" height="70" rx="0" fill="rgba(255,255,255,0.2)"/>
+          <rect x="338" y="18" width="24" height="6" rx="2" fill="rgba(255,255,255,0.4)"/>
+          <ellipse cx="350" cy="88" rx="10" ry="10" fill="rgba(255,255,255,0.2)"/>
+          <rect x="340" y="60" width="20" height="28" rx="0" fill="#ef5350" opacity="0.6"/>
+          <!-- microscope silhouette -->
+          <rect x="30" y="130" width="8" height="50" rx="3" fill="rgba(255,255,255,0.4)"/>
+          <ellipse cx="34" cy="130" rx="14" ry="8" fill="rgba(255,255,255,0.3)"/>
+          <ellipse cx="34" cy="178" rx="20" ry="5" fill="rgba(255,255,255,0.3)"/>
+          <rect x="22" y="145" width="28" height="6" rx="3" fill="rgba(255,255,255,0.4)"/>
+          <!-- dna helix suggestion -->
+          <path d="M180 20 Q200 40 180 60 Q160 80 180 100 Q200 120 180 140 Q160 160 180 180" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M210 20 Q190 40 210 60 Q230 80 210 100 Q190 120 210 140 Q230 160 210 180" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="180" y1="30" x2="210" y2="30" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="183" y1="50" x2="207" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="180" y1="70" x2="210" y2="70" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="183" y1="90" x2="207" y2="90" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="180" y1="110" x2="210" y2="110" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="183" y1="130" x2="207" y2="130" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="180" y1="150" x2="210" y2="150" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="183" y1="170" x2="207" y2="170" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+        </svg>
+        <div class="esp-card-body">
+          <div class="esp-icon">🩸</div>
+          <h3>Hematologia</h3>
+          <p>Diagnóstico e tratamento de doenças do sangue, incluindo anemias, coagulopatias e distúrbios hematológicos.</p>
+          <div class="esp-tags">
+            <span class="esp-tag">Hemograma</span><span class="esp-tag">Coagulação</span><span class="esp-tag">Anemia</span>
+          </div>
+        </div>
+      </div>
+      <!-- Clínica Geral card -->
+      <div class="esp-card">
+        <svg class="esp-card-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="clinicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#0288d1"/>
+              <stop offset="100%" style="stop-color:#01579b"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="200" fill="url(#clinicGrad)"/>
+          <!-- building / clinic front -->
+          <rect x="100" y="60" width="200" height="140" rx="4" fill="rgba(255,255,255,0.12)"/>
+          <rect x="100" y="60" width="200" height="28" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <!-- cross on building -->
+          <rect x="190" y="70" width="20" height="50" rx="3" fill="white" opacity="0.7"/>
+          <rect x="174" y="86" width="52" height="16" rx="3" fill="white" opacity="0.7"/>
+          <!-- windows -->
+          <rect x="118" y="102" width="34" height="28" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="166" y="102" width="34" height="28" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="248" y="102" width="34" height="28" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="118" y="142" width="34" height="28" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="248" y="142" width="34" height="28" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <!-- door -->
+          <rect x="176" y="148" width="48" height="52" rx="4" fill="rgba(255,255,255,0.25)"/>
+          <circle cx="218" cy="174" r="3" fill="rgba(255,255,255,0.6)"/>
+          <!-- people walking -->
+          <circle cx="50" cy="160" r="12" fill="rgba(255,255,255,0.2)"/>
+          <rect x="42" y="170" width="16" height="28" rx="6" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="350" cy="155" r="12" fill="rgba(255,255,255,0.2)"/>
+          <rect x="342" y="165" width="16" height="28" rx="6" fill="rgba(255,255,255,0.2)"/>
+          <!-- trees -->
+          <rect x="45" y="175" width="8" height="25" rx="2" fill="rgba(255,255,255,0.2)"/>
+          <ellipse cx="49" cy="168" rx="18" ry="14" fill="#4caf50" opacity="0.4"/>
+          <rect x="340" y="170" width="8" height="25" rx="2" fill="rgba(255,255,255,0.2)"/>
+          <ellipse cx="344" cy="163" rx="18" ry="14" fill="#4caf50" opacity="0.4"/>
+          <!-- ambulance hint -->
+          <rect x="10" y="50" width="60" height="34" rx="6" fill="rgba(255,255,255,0.15)"/>
+          <rect x="10" y="44" width="36" height="12" rx="4" fill="rgba(255,255,255,0.1)"/>
+          <circle cx="24" cy="86" r="8" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="56" cy="86" r="8" fill="rgba(255,255,255,0.2)"/>
+          <rect x="28" y="56" width="12" height="22" rx="1" fill="#ef5350" opacity="0.5"/>
+          <rect x="22" y="62" width="24" height="8" rx="1" fill="#ef5350" opacity="0.5"/>
+        </svg>
+        <div class="esp-card-body">
+          <div class="esp-icon">🩺</div>
+          <h3>Clínica Geral & Exames</h3>
+          <p>Consultas de rotina, check-up completo, vacinação e exames laboratoriais e de imagem no local.</p>
+          <div class="esp-tags">
+            <span class="esp-tag">Check-up</span><span class="esp-tag">Laboratório</span><span class="esp-tag">Ultrassom</span><span class="esp-tag">Vacinas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="section-inner">
+    <div class="section-head text-center fade-up">
+      <div class="section-label">Nossa Equipe</div>
+      <h2 class="section-title">Especialistas dedicados a você</h2>
+      <p class="section-sub">Profissionais altamente qualificados e comprometidos com o seu bem-estar.</p>
+    </div>
+    <div class="equipe-grid fade-up">
+      <!-- Dra Ana -->
+      <div class="medico-card">
+        <svg class="medico-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="220" fill="#e3f2fd"/>
+          <rect y="160" width="320" height="60" fill="#bbdefb" opacity="0.5"/>
+          <!-- body coat -->
+          <rect x="110" y="110" width="100" height="110" rx="20" fill="white"/>
+          <!-- scrubs -->
+          <rect x="125" y="110" width="70" height="110" rx="12" fill="#e3f2fd"/>
+          <!-- coat lapels -->
+          <path d="M110 110 L135 140 L160 120 L185 140 L210 110" fill="white" stroke="#bbdefb" stroke-width="1"/>
+          <!-- stethoscope -->
+          <path d="M130 120 Q115 150 112 175 Q110 190 120 192 Q132 194 133 180 Q134 166 145 158" fill="none" stroke="#424242" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="145" cy="157" r="9" fill="#424242"/>
+          <circle cx="145" cy="157" r="5" fill="#757575"/>
+          <!-- cross -->
+          <rect x="149" y="128" width="8" height="22" rx="2" fill="#ef5350" opacity="0.8"/>
+          <rect x="143" y="135" width="20" height="6" rx="2" fill="#ef5350" opacity="0.8"/>
+          <!-- head -->
+          <ellipse cx="160" cy="80" rx="38" ry="40" fill="#FFCCBC"/>
+          <!-- hair (woman - bun) -->
+          <ellipse cx="160" cy="50" rx="38" ry="22" fill="#4e342e"/>
+          <ellipse cx="160" cy="42" rx="20" ry="14" fill="#6d4c41"/>
+          <ellipse cx="196" cy="65" rx="12" ry="18" fill="#4e342e"/>
+          <ellipse cx="124" cy="65" rx="12" ry="18" fill="#4e342e"/>
+          <!-- bun -->
+          <circle cx="160" cy="42" r="14" fill="#5d4037"/>
+          <!-- face -->
+          <ellipse cx="146" cy="78" rx="5" ry="6" fill="white"/>
+          <ellipse cx="174" cy="78" rx="5" ry="6" fill="white"/>
+          <circle cx="146" cy="79" r="3" fill="#1565c0"/>
+          <circle cx="174" cy="79" r="3" fill="#1565c0"/>
+          <path d="M148 96 Q160 104 172 96" fill="none" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+          <!-- earrings -->
+          <circle cx="122" cy="82" r="4" fill="#ffd54f"/>
+          <circle cx="198" cy="82" r="4" fill="#ffd54f"/>
+          <!-- clipboard -->
+          <rect x="175" y="120" width="40" height="52" rx="5" fill="white" stroke="#90caf9" stroke-width="1.5"/>
+          <rect x="180" y="114" width="30" height="10" rx="4" fill="#64b5f6"/>
+          <rect x="179" y="132" width="32" height="2.5" rx="1" fill="#bbdefb"/>
+          <rect x="179" y="138" width="26" height="2.5" rx="1" fill="#bbdefb"/>
+          <rect x="179" y="144" width="30" height="2.5" rx="1" fill="#bbdefb"/>
+          <rect x="179" y="150" width="22" height="2.5" rx="1" fill="#bbdefb"/>
+        </svg>
+        <div class="medico-body">
+          <h3>Dra. Ana Costa</h3>
+          <div class="crm">CRM 12345 • Cardiologista</div>
+          <p>Especialista em cardiologia preventiva e doenças coronarianas com 12 anos de experiência.</p>
+        </div>
+      </div>
+      <!-- Dr Carlos -->
+      <div class="medico-card">
+        <svg class="medico-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="220" fill="#e8f5e9"/>
+          <rect y="160" width="320" height="60" fill="#c8e6c9" opacity="0.5"/>
+          <rect x="110" y="110" width="100" height="110" rx="20" fill="white"/>
+          <rect x="125" y="110" width="70" height="110" rx="12" fill="#e8f5e9"/>
+          <path d="M110 110 L135 140 L160 120 L185 140 L210 110" fill="white" stroke="#c8e6c9" stroke-width="1"/>
+          <!-- stethoscope -->
+          <path d="M185 120 Q198 150 200 175 Q202 190 190 192 Q178 194 177 180 Q176 166 165 158" fill="none" stroke="#424242" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="165" cy="157" r="9" fill="#424242"/>
+          <circle cx="165" cy="157" r="5" fill="#757575"/>
+          <!-- cross green -->
+          <rect x="155" y="128" width="8" height="22" rx="2" fill="#00897b" opacity="0.9"/>
+          <rect x="149" y="135" width="20" height="6" rx="2" fill="#00897b" opacity="0.9"/>
+          <!-- head man -->
+          <ellipse cx="160" cy="80" rx="36" ry="38" fill="#FFCCBC"/>
+          <!-- hair short -->
+          <ellipse cx="160" cy="52" rx="36" ry="18" fill="#37474f"/>
+          <rect x="124" y="52" width="72" height="18" rx="0" fill="#37474f"/>
+          <rect x="124" y="60" width="10" height="20" rx="5" fill="#37474f"/>
+          <rect x="186" y="60" width="10" height="20" rx="5" fill="#37474f"/>
+          <!-- face -->
+          <ellipse cx="147" cy="78" rx="5" ry="5.5" fill="white"/>
+          <ellipse cx="173" cy="78" rx="5" ry="5.5" fill="white"/>
+          <circle cx="147" cy="79" r="3" fill="#00695c"/>
+          <circle cx="173" cy="79" r="3" fill="#00695c"/>
+          <!-- glasses -->
+          <rect x="140" y="74" width="14" height="10" rx="5" fill="none" stroke="#37474f" stroke-width="2"/>
+          <rect x="166" y="74" width="14" height="10" rx="5" fill="none" stroke="#37474f" stroke-width="2"/>
+          <line x1="154" y1="79" x2="166" y2="79" stroke="#37474f" stroke-width="1.5"/>
+          <!-- beard -->
+          <path d="M145 96 Q160 108 175 96 Q178 106 160 112 Q142 106 145 96Z" fill="#546e7a" opacity="0.4"/>
+          <path d="M148 97 Q160 104 172 97" fill="none" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/>
+          <!-- test tube in hand -->
+          <rect x="100" y="135" width="14" height="50" rx="7" fill="#e3f2fd" stroke="#90caf9" stroke-width="1.5"/>
+          <rect x="100" y="160" width="14" height="25" rx="7" fill="#ef5350" opacity="0.5"/>
+          <rect x="97" y="132" width="20" height="7" rx="3" fill="#90caf9"/>
+        </svg>
+        <div class="medico-body">
+          <h3>Dr. Carlos Mendes</h3>
+          <div class="crm">CRM 23456 • Hematologista</div>
+          <p>Referência em hematologia oncológica com fellowship em grandes centros nacionais.</p>
+        </div>
+      </div>
+      <!-- Dra Fernanda -->
+      <div class="medico-card">
+        <svg class="medico-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="220" fill="#fce4ec"/>
+          <rect y="160" width="320" height="60" fill="#f8bbd0" opacity="0.5"/>
+          <rect x="110" y="110" width="100" height="110" rx="20" fill="white"/>
+          <rect x="125" y="110" width="70" height="110" rx="12" fill="#fce4ec"/>
+          <path d="M110 110 L135 140 L160 120 L185 140 L210 110" fill="white" stroke="#f8bbd0" stroke-width="1"/>
+          <!-- stethoscope -->
+          <path d="M130 120 Q115 150 112 175 Q110 188 120 192 Q132 194 133 180 Q134 166 145 158" fill="none" stroke="#424242" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="145" cy="157" r="9" fill="#424242"/>
+          <circle cx="145" cy="157" r="5" fill="#757575"/>
+          <!-- cross pink -->
+          <rect x="153" y="130" width="8" height="20" rx="2" fill="#e91e63" opacity="0.7"/>
+          <rect x="147" y="136" width="20" height="6" rx="2" fill="#e91e63" opacity="0.7"/>
+          <!-- head woman long hair -->
+          <ellipse cx="160" cy="80" rx="37" ry="38" fill="#FFE0B2"/>
+          <!-- long hair sides -->
+          <rect x="122" y="60" width="16" height="80" rx="8" fill="#bf360c"/>
+          <rect x="182" y="60" width="16" height="80" rx="8" fill="#bf360c"/>
+          <!-- top hair -->
+          <ellipse cx="160" cy="52" rx="38" ry="20" fill="#bf360c"/>
+          <!-- face -->
+          <ellipse cx="147" cy="76" rx="5" ry="6" fill="white"/>
+          <ellipse cx="173" cy="76" rx="5" ry="6" fill="white"/>
+          <circle cx="147" cy="77" r="3" fill="#880e4f"/>
+          <circle cx="173" cy="77" r="3" fill="#880e4f"/>
+          <!-- smile -->
+          <path d="M148 94 Q160 104 172 94" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- lipstick suggestion -->
+          <ellipse cx="160" cy="97" rx="10" ry="5" fill="#e91e63" opacity="0.3"/>
+          <!-- earrings -->
+          <circle cx="122" cy="80" r="5" fill="#e91e63" opacity="0.7"/>
+          <circle cx="198" cy="80" r="5" fill="#e91e63" opacity="0.7"/>
+          <!-- tablet/ipad -->
+          <rect x="170" y="118" width="46" height="58" rx="5" fill="#e3f2fd" stroke="#90caf9" stroke-width="1.5"/>
+          <rect x="174" y="122" width="38" height="46" rx="3" fill="white"/>
+          <!-- screen content -->
+          <rect x="177" y="126" width="32" height="4" rx="1" fill="#90caf9"/>
+          <rect x="177" y="133" width="24" height="3" rx="1" fill="#c8e6c9"/>
+          <rect x="177" y="139" width="28" height="3" rx="1" fill="#90caf9" opacity="0.5"/>
+          <rect x="177" y="145" width="20" height="3" rx="1" fill="#c8e6c9" opacity="0.7"/>
+          <!-- small heart on screen -->
+          <path d="M183 155 Q186 151 189 155 Q192 151 195 155 Q192 160 189 163 Q186 160 183 155Z" fill="#ef5350" opacity="0.5"/>
+        </svg>
+        <div class="medico-body">
+          <h3>Dra. Fernanda Lima</h3>
+          <div class="crm">CRM 34567 • Clínica Geral</div>
+          <p>Especialista em medicina de família e atenção primária. Atendimento integral e preventivo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-inner">
+    <div class="section-head text-center fade-up">
+      <div class="section-label">Depoimentos</div>
+      <h2 class="section-title">O que nossos pacientes dizem</h2>
+    </div>
+    <div class="dep-grid fade-up">
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Atendimento impecável! A Dra. Ana foi muito atenciosa e explicou tudo com clareza. Saí da consulta tranquila e confiante no tratamento."</p>
+        <div class="dep-author"><div class="dep-avatar">M</div><div class="dep-author-info"><strong>Maria Aparecida S.</strong><span>Paciente de Cardiologia</span></div></div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Fiz meu check-up completo aqui. Laboratório rápido, exames com resultado no mesmo dia e consulta de retorno marcada na hora. Recomendo muito!"</p>
+        <div class="dep-author"><div class="dep-avatar">R</div><div class="dep-author-info"><strong>Roberto Ferreira</strong><span>Paciente de Clínica Geral</span></div></div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"O Dr. Carlos é um excelente profissional. Muito humano e dedicado. A estrutura da clínica é moderna e o atendimento é sempre pontual."</p>
+        <div class="dep-author"><div class="dep-avatar">J</div><div class="dep-author-info"><strong>Juliana Oliveira</strong><span>Paciente de Hematologia</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="section-head text-center fade-up">
+      <div class="section-label">Blog de Saúde</div>
+      <h2 class="section-title">Conteúdo para cuidar de você</h2>
+      <p class="section-sub">Artigos escritos pelos nossos especialistas com dicas e informações para sua saúde.</p>
+    </div>
+    <div class="blog-grid fade-up">
+      <div class="blog-card">
+        <svg class="blog-img-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="180" fill="#ffebee"/>
+          <path d="M200 160 Q100 100 100 50 Q100 10 140 10 Q165 10 200 40 Q235 10 260 10 Q300 10 300 50 Q300 100 200 160Z" fill="#ef5350" opacity="0.18"/>
+          <path d="M200 148 Q108 92 108 48 Q108 18 142 18 Q167 18 200 48 Q233 18 258 18 Q292 18 292 48 Q292 92 200 148Z" fill="#ef5350" opacity="0.3"/>
+          <!-- ECG across heart -->
+          <polyline points="60,90 100,90 114,65 124,115 134,78 142,90 180,90 194,75 204,105 214,90 260,90 290,90" fill="none" stroke="#c62828" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+          <!-- pulse dots -->
+          <circle cx="114" cy="65" r="5" fill="#c62828" opacity="0.8"/>
+          <circle cx="124" cy="115" r="5" fill="#c62828" opacity="0.8"/>
+          <!-- decorative elements -->
+          <circle cx="340" cy="40" r="30" fill="#ef9a9a" opacity="0.2"/>
+          <circle cx="60" cy="150" r="24" fill="#ef9a9a" opacity="0.2"/>
+          <text x="320" y="150" font-size="48" opacity="0.15">❤</text>
+        </svg>
+        <div class="blog-body">
+          <span class="blog-cat">Cardiologia</span>
+          <h3>5 sinais de alerta que seu coração pode estar pedindo ajuda</h3>
+          <p>Saiba identificar os sintomas precoces de problemas cardiovasculares e quando procurar um especialista.</p>
+          <div class="blog-footer"><span class="blog-date">10 Mar 2025</span><a href="#" class="blog-link">Ler mais →</a></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <svg class="blog-img-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="180" fill="#e8f5e9"/>
+          <!-- food plate suggestion -->
+          <ellipse cx="200" cy="110" rx="120" ry="70" fill="#c8e6c9" opacity="0.5"/>
+          <ellipse cx="200" cy="108" rx="100" ry="58" fill="#a5d6a7" opacity="0.4"/>
+          <!-- spinach leaves -->
+          <ellipse cx="160" cy="100" rx="30" ry="18" fill="#388e3c" opacity="0.6" transform="rotate(-20,160,100)"/>
+          <ellipse cx="230" cy="95" rx="28" ry="16" fill="#43a047" opacity="0.5" transform="rotate(15,230,95)"/>
+          <ellipse cx="195" cy="120" rx="25" ry="15" fill="#2e7d32" opacity="0.6" transform="rotate(-10,195,120)"/>
+          <!-- meat/protein circle -->
+          <ellipse cx="165" cy="115" rx="22" ry="18" fill="#ef5350" opacity="0.4"/>
+          <!-- fork -->
+          <rect x="310" y="50" width="6" height="90" rx="3" fill="#9e9e9e"/>
+          <rect x="306" y="50" width="2" height="30" rx="1" fill="#9e9e9e"/>
+          <rect x="314" y="50" width="2" height="30" rx="1" fill="#9e9e9e"/>
+          <rect x="310" y="50" width="6" height="5" rx="0" fill="#9e9e9e"/>
+          <!-- knife -->
+          <rect x="330" y="50" width="6" height="90" rx="3" fill="#9e9e9e"/>
+          <path d="M330 50 L336 50 L340 80 L330 80Z" fill="#bdbdbd"/>
+          <!-- blood drop -->
+          <path d="M50 60 Q50 30 65 20 Q80 30 80 60 Q80 80 65 85 Q50 80 50 60Z" fill="#ef5350" opacity="0.4"/>
+          <path d="M55 60 Q55 35 65 26 Q75 35 75 60 Q75 76 65 80 Q55 76 55 60Z" fill="#ef5350" opacity="0.6"/>
+          <!-- title text area -->
+          <circle cx="340" cy="150" r="22" fill="#a5d6a7" opacity="0.4"/>
+          <text x="332" y="157" font-size="22" opacity="0.5">🥬</text>
+        </svg>
+        <div class="blog-body">
+          <span class="blog-cat">Hematologia</span>
+          <h3>Anemia ferropriva: causas, sintomas e como tratar com alimentação</h3>
+          <p>Entenda a anemia por deficiência de ferro e quais alimentos ajudam na recuperação dos níveis normais.</p>
+          <div class="blog-footer"><span class="blog-date">28 Fev 2025</span><a href="#" class="blog-link">Ler mais →</a></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <svg class="blog-img-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="180" fill="#e3f2fd"/>
+          <!-- checklist -->
+          <rect x="100" y="20" width="200" height="150" rx="12" fill="white" opacity="0.7"/>
+          <rect x="100" y="20" width="200" height="28" rx="12" fill="#1565c0" opacity="0.7"/>
+          <rect x="100" y="36" width="200" height="12" rx="0" fill="#1565c0" opacity="0.7"/>
+          <!-- checkmark items -->
+          <rect x="120" y="62" width="160" height="12" rx="4" fill="#bbdefb"/>
+          <rect x="120" y="62" width="50" height="12" rx="4" fill="#42a5f5" opacity="0.5"/>
+          <circle cx="115" cy="68" r="8" fill="#4caf50"/>
+          <polyline points="110,68 114,72 121,64" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="120" y="84" width="160" height="12" rx="4" fill="#bbdefb"/>
+          <rect x="120" y="84" width="80" height="12" rx="4" fill="#42a5f5" opacity="0.5"/>
+          <circle cx="115" cy="90" r="8" fill="#4caf50"/>
+          <polyline points="110,90 114,94 121,86" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="120" y="106" width="160" height="12" rx="4" fill="#bbdefb"/>
+          <rect x="120" y="106" width="110" height="12" rx="4" fill="#42a5f5" opacity="0.5"/>
+          <circle cx="115" cy="112" r="8" fill="#4caf50"/>
+          <polyline points="110,112 114,116 121,108" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="120" y="128" width="160" height="12" rx="4" fill="#bbdefb" opacity="0.5"/>
+          <circle cx="115" cy="134" r="8" fill="#e0e0e0"/>
+          <!-- clipboard top -->
+          <rect x="158" y="12" width="84" height="16" rx="8" fill="#90caf9"/>
+          <!-- calendar -->
+          <rect x="300" y="30" width="70" height="70" rx="8" fill="#1565c0" opacity="0.2"/>
+          <rect x="300" y="30" width="70" height="20" rx="8" fill="#1565c0" opacity="0.4"/>
+          <rect x="300" y="44" width="70" height="56" rx="0" fill="#1565c0" opacity="0.15"/>
+          <line x1="320" y1="50" x2="320" y2="100" stroke="#1565c0" stroke-width="1" opacity="0.3"/>
+          <line x1="340" y1="50" x2="340" y2="100" stroke="#1565c0" stroke-width="1" opacity="0.3"/>
+          <line x1="360" y1="50" x2="360" y2="100" stroke="#1565c0" stroke-width="1" opacity="0.3"/>
+          <line x1="300" y1="65" x2="370" y2="65" stroke="#1565c0" stroke-width="1" opacity="0.3"/>
+          <line x1="300" y1="80" x2="370" y2="80" stroke="#1565c0" stroke-width="1" opacity="0.3"/>
+          <circle cx="340" cy="73" r="8" fill="#1565c0" opacity="0.5"/>
+          <!-- cross -->
+          <path d="M20 80 Q40 50 60 80 Q40 110 20 80Z" fill="#ef5350" opacity="0.2"/>
+          <rect x="36" y="62" width="8" height="36" rx="2" fill="#ef5350" opacity="0.3"/>
+          <rect x="28" y="74" width="24" height="8" rx="2" fill="#ef5350" opacity="0.3"/>
+        </svg>
+        <div class="blog-body">
+          <span class="blog-cat">Prevenção</span>
+          <h3>Por que fazer check-up anual? Tudo o que você precisa saber</h3>
+          <p>O check-up periódico é a melhor forma de detectar doenças silenciosas antes que se tornem sérias.</p>
+          <div class="blog-footer"><span class="blog-date">15 Fev 2025</span><a href="#" class="blog-link">Ler mais →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento">
+  <div class="section-inner">
+    <div class="agendar-wrap">
+      <div class="fade-up">
+        <div class="section-label">Contato & Agendamento</div>
+        <h2 class="section-title">Agende sua consulta hoje</h2>
+        <p class="section-sub">Entre em contato conosco por qualquer canal ou preencha o formulário ao lado. Retornaremos em até 2 horas.</p>
+        <div class="contact-items">
+          <div class="contact-item"><div class="ci-icon">📍</div><div class="ci-text"><strong>Endereço</strong><span>Rua das Flores, 1234 – Centro, Curitiba – PR</span></div></div>
+          <div class="contact-item"><div class="ci-icon">📞</div><div class="ci-text"><strong>Telefone / WhatsApp</strong><span>(41) 99999-9999 · (41) 3333-3333</span></div></div>
+          <div class="contact-item"><div class="ci-icon">✉️</div><div class="ci-text"><strong>E-mail</strong><span>contato@cardiovita.com.br</span></div></div>
+          <div class="contact-item"><div class="ci-icon">💳</div><div class="ci-text"><strong>Convênios</strong><span>Unimed, Bradesco Saúde, SulAmérica, Amil e mais</span></div></div>
+        </div>
+      </div>
+      <div class="agendar-form fade-up">
+        <h3>📋 Formulário de Agendamento</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Nome Completo *</label><input type="text" placeholder="Seu nome"></div>
+          <div class="form-group"><label>Telefone *</label><input type="tel" placeholder="(41) 99999-9999"></div>
+        </div>
+        <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Especialidade *</label><select><option value="">Selecione...</option><option>Cardiologia</option><option>Hematologia</option><option>Clínica Geral</option><option>Exames Laboratoriais</option></select></div>
+          <div class="form-group"><label>Data Preferida</label><input type="date"></div>
+        </div>
+        <div class="form-group"><label>Observações</label><textarea placeholder="Descreva brevemente o motivo da consulta..."></textarea></div>
+        <button class="btn-form" onclick="alert('Agendamento enviado! Entraremos em contato em breve. ✅')">Solicitar Agendamento</button>
+        <a href="https://wa.me/5541999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." class="btn-whatsapp-form" target="_blank">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<div id="mapa">
+  <div class="mapa-wrap fade-up">
+    <div class="mapa-info">
+      <h2>Como nos encontrar</h2>
+      <p>Estamos no centro de Curitiba, com fácil acesso de transporte público e estacionamento próximo.</p>
+      <div class="horarios">
+        <h4>🕐 Horário de Funcionamento</h4>
+        <div class="horario-item"><span class="dia">Segunda a Sexta</span><span class="hora">7h – 19h</span></div>
+        <div class="horario-item"><span class="dia">Sábado</span><span class="hora">8h – 14h</span></div>
+        <div class="horario-item"><span class="dia">Domingo</span><span class="hora">Fechado</span></div>
+        <div class="horario-item"><span class="dia">Feriados</span><span class="hora">Consultar</span></div>
+      </div>
+    </div>
+    <div class="mapa-embed">
+      <!-- SVG: illustrated map -->
+      <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <rect width="600" height="380" fill="#e8eaf6"/>
+        <!-- road grid -->
+        <rect x="0" y="160" width="600" height="60" fill="#cfd8dc"/>
+        <rect x="240" y="0" width="60" height="380" fill="#cfd8dc"/>
+        <!-- road markings -->
+        <line x1="0" y1="190" x2="600" y2="190" stroke="white" stroke-width="2" stroke-dasharray="20,15"/>
+        <line x1="270" y1="0" x2="270" y2="380" stroke="white" stroke-width="2" stroke-dasharray="20,15"/>
+        <!-- blocks -->
+        <rect x="30" y="30" width="190" height="110" rx="8" fill="#c5cae9"/>
+        <rect x="310" y="30" width="260" height="110" rx="8" fill="#c5cae9"/>
+        <rect x="30" y="250" width="190" height="110" rx="8" fill="#c5cae9"/>
+        <rect x="310" y="250" width="260" height="110" rx="8" fill="#c5cae9"/>
+        <!-- buildings on blocks -->
+        <rect x="50" y="50" width="60" height="72" rx="4" fill="#9fa8da"/>
+        <rect x="130" y="60" width="70" height="62" rx="4" fill="#7986cb"/>
+        <rect x="330" y="45" width="80" height="78" rx="4" fill="#9fa8da"/>
+        <rect x="430" y="55" width="110" height="68" rx="4" fill="#7986cb"/>
+        <rect x="50" y="265" width="80" height="78" rx="4" fill="#7986cb"/>
+        <rect x="148" y="272" width="55" height="70" rx="4" fill="#9fa8da"/>
+        <rect x="330" y="260" width="70" height="80" rx="4" fill="#9fa8da"/>
+        <rect x="418" y="265" width="120" height="72" rx="4" fill="#7986cb"/>
+        <!-- trees -->
+        <circle cx="220" cy="80" r="16" fill="#66bb6a" opacity="0.8"/>
+        <circle cx="220" cy="290" r="16" fill="#66bb6a" opacity="0.8"/>
+        <circle cx="60" cy="150" r="10" fill="#81c784" opacity="0.7"/>
+        <circle cx="540" cy="150" r="10" fill="#81c784" opacity="0.7"/>
+        <!-- CLINIC - highlighted -->
+        <rect x="160" y="152" width="60" height="76" rx="6" fill="#1565c0" opacity="0.95"/>
+        <rect x="160" y="152" width="60" height="18" rx="6" fill="#0d47a1"/>
+        <!-- clinic cross -->
+        <rect x="186" y="158" width="8" height="28" rx="2" fill="white"/>
+        <rect x="176" y="168" width="28" height="8" rx="2" fill="white"/>
+        <!-- windows clinic -->
+        <rect x="166" y="182" width="14" height="12" rx="2" fill="#42a5f5" opacity="0.7"/>
+        <rect x="200" y="182" width="14" height="12" rx="2" fill="#42a5f5" opacity="0.7"/>
+        <rect x="174" y="205" width="32" height="20" rx="2" fill="#1976d2" opacity="0.6"/>
+        <!-- pin marker -->
+        <path d="M190 130 Q170 130 170 148 Q170 166 190 180 Q210 166 210 148 Q210 130 190 130Z" fill="#ef5350"/>
+        <circle cx="190" cy="148" r="8" fill="white"/>
+        <!-- pin shadow -->
+        <ellipse cx="190" cy="183" rx="12" ry="4" fill="#ef5350" opacity="0.3"/>
+        <!-- label -->
+        <rect x="130" y="108" width="120" height="30" rx="8" fill="white" opacity="0.9"/>
+        <text x="190" y="128" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1565c0" text-anchor="middle">Cardio Vita ♥</text>
+        <!-- compass -->
+        <circle cx="554" cy="44" r="24" fill="white" opacity="0.8"/>
+        <text x="554" y="36" font-family="sans-serif" font-size="10" fill="#1565c0" text-anchor="middle" font-weight="bold">N</text>
+        <line x1="554" y1="28" x2="554" y2="64" stroke="#1565c0" stroke-width="1.5"/>
+        <line x1="538" y1="44" x2="570" y2="44" stroke="#9e9e9e" stroke-width="1.5"/>
+        <polygon points="554,28 550,44 554,40 558,44" fill="#ef5350"/>
+        <!-- scale bar -->
+        <rect x="30" y="355" width="80" height="6" rx="2" fill="#9e9e9e" opacity="0.6"/>
+        <text x="70" y="370" font-family="sans-serif" font-size="10" fill="#607d9b" text-anchor="middle">200 m</text>
+        <!-- Google Maps button -->
+        <rect x="310" y="340" width="200" height="30" rx="15" fill="#1565c0" opacity="0.9"/>
+        <text x="410" y="360" font-family="sans-serif" font-size="12" fill="white" text-anchor="middle" font-weight="bold">📍 Ver no Google Maps</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Cuide da sua saúde hoje,<br>não deixe para amanhã</h2>
+  <p>Agende sua consulta agora mesmo e dê o primeiro passo para uma vida mais saudável.</p>
+  <a href="#agendamento" class="btn-primary">📅 Agendar Consulta</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon">♥</div>
+        <div class="logo-text">
+          <strong style="color:white">Cardio Vita</strong>
+          <span style="color:rgba(255,255,255,.6)">Clínica Médica</span>
+        </div>
+      </a>
+      <p>Cuidando da sua saúde com excelência, tecnologia e humanidade desde 2010.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Links Rápidos</h4>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#equipe">Nossa Equipe</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Especialidades</h4>
+      <ul>
+        <li><a href="#">Cardiologia</a></li>
+        <li><a href="#">Hematologia</a></li>
+        <li><a href="#">Clínica Geral</a></li>
+        <li><a href="#">Exames</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="#">(41) 99999-9999</a></li>
+        <li><a href="#">contato@cardiovita.com.br</a></li>
+        <li><a href="#">Rua das Flores, 1234</a></li>
+        <li><a href="#">Centro – Curitiba/PR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Cardio Vita Clínica Médica. Todos os direitos reservados.</span>
+    <span>Desenvolvido com ❤️ · <a href="#">Política de Privacidade</a></span>
+  </div>
+</footer>
+
+<a href="https://wa.me/5541999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." class="whatsapp-float" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>20);});
+  function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+  document.querySelectorAll('.nav-links a').forEach(l=>l.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
